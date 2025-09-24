@@ -1,0 +1,187 @@
+<!-- Loading State -->
+@if (loading) {
+<div class="flex flex-col items-center justify-center min-h-[60vh] gap-4">
+  <div
+    class="w-12 h-12 border-4 border-gray-200 border-t-blue-500 rounded-full animate-spin"
+  ></div>
+  <p class="text-gray-500 text-lg">Loading campaign details...</p>
+</div>
+}
+
+<!-- Error State -->
+@if (error && !loading) {
+<div
+  class="flex flex-col items-center justify-center min-h-[60vh] text-center p-8"
+>
+  <div class="text-6xl mb-4">❌</div>
+  <h2 class="text-red-600 text-2xl font-semibold mb-4">{{ error }}</h2>
+  <p class="text-gray-500 mb-8 leading-relaxed">
+    Please try again or go back to the campaign list.
+  </p>
+  <button
+    class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+    (click)="onBackClick()"
+  >
+    Back to Campaigns
+  </button>
+</div>
+}
+
+@if (campaign) {
+<div class="campaign-detail">
+  <!-- Error Banner -->
+  @if (hasPartialErrors) {
+  <div class="campaign-detail__error-banner">
+    <div class="campaign-detail__error-content">
+      <span class="campaign-detail__error-icon">⚠️</span>
+      <span class="campaign-detail__error-text">{{ partialErrorMessage }}</span>
+    </div>
+    <button
+      (click)="dismissPartialError()"
+      class="campaign-detail__error-close"
+    >
+      ×
+    </button>
+  </div>
+  }
+
+  <!-- Back Button -->
+  <button
+    (click)="onBackClick()"
+    class="campaign-detail__back-btn"
+  >
+    <svg
+      class="campaign-detail__back-icon"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M15 19l-7-7 7-7"
+      ></path>
+    </svg>
+    Back to Campaigns
+  </button>
+
+  <!-- Main Content Grid -->
+  <div class="campaign-detail__grid">
+    <!-- Left Column - Image -->
+    <div class="campaign-detail__image-column">
+      <div class="campaign-detail__image-container">
+        <img
+          [src]="campaign.imageUrl"
+          [alt]="campaign.name"
+          class="campaign-detail__image"
+        />
+        <div class="campaign-detail__image-overlay"></div>
+      </div>
+    </div>
+
+    <!-- Right Column - Content -->
+    <div class="campaign-detail__content-column">
+      <!-- Call to Action -->
+      <div class="campaign-detail__cta-section">
+        <!-- Header Text -->
+        <div class="campaign-detail__header">
+          <p class="campaign-detail__subtitle">We've helped hundreds of users raise funds</p>
+          <h2 class="campaign-detail__title">
+            Contribute to Make a Real Difference
+          </h2>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="campaign-detail__progress-container">
+          <div
+            class="campaign-detail__progress-bar"
+            [style.width.%]="getProgressPercentage()"
+          ></div>
+        </div>
+
+        <!-- Progress Stats in 2x2 Grid -->
+        <div class="campaign-detail__stats-grid">
+          <!-- Campaign Target -->
+          <div class="campaign-detail__stat">
+            <div class="campaign-detail__stat-value">
+              {{ formatCurrency(campaign.goal) }}
+            </div>
+            <div class="campaign-detail__stat-label">Campaign Target</div>
+          </div>
+          
+          <!-- Campaign Target Achieved -->
+          <div class="campaign-detail__stat">
+            <div class="campaign-detail__stat-value">
+              {{ getProgressPercentage() | number:'1.0-0' }}%
+            </div>
+            <div class="campaign-detail__stat-label">Campaign Target Achieved</div>
+          </div>
+          
+          <!-- Raised Funds -->
+          <div class="campaign-detail__stat">
+            <div class="campaign-detail__stat-value">
+              {{ formatCurrency(campaign.currentAmount) }}
+            </div>
+            <div class="campaign-detail__stat-label">Raised Funds</div>
+          </div>
+          
+          <!-- Donors -->
+          <div class="campaign-detail__stat">
+            <div class="campaign-detail__stat-value">{{ getDonorCount() }}+</div>
+            <div class="campaign-detail__stat-label">Donors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Champions of the Cause Section -->
+  @if (campaign.donors && campaign.donors.length > 0) {
+  <div class="campaign-detail__champions">
+    <h3 class="campaign-detail__champions-title">
+      Champions of the Cause
+    </h3>
+
+    <div class="campaign-detail__donors-grid">
+      @for (donor of campaign.donors.slice(0, 4); track trackByDonor($index,
+      donor)) {
+      <div class="campaign-detail__donor-card">
+        <div>
+          <div class="campaign-detail__donor-name">{{ donor.name }}</div>
+          <div class="campaign-detail__donor-amount">
+            {{ formatCurrency(donor.amount) }}
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+  }
+
+  <!-- Simple Donate Now Section -->
+  <div class="campaign-detail__donate-section">
+    <h3 class="campaign-detail__donate-title">Donate Now</h3>
+    <div class="campaign-detail__donate-form">
+      <input
+        type="number"
+        class="campaign-detail__donate-input"
+        placeholder="$10.00"
+        [(ngModel)]="customDonationAmount"
+      />
+      <input
+        type="text"
+        class="campaign-detail__donate-input"
+        placeholder="Enter your name"
+        [(ngModel)]="donorName"
+      />
+      <button
+        class="campaign-detail__donate-btn"
+        (click)="onDonateClick()"
+      >
+        Donate
+      </button>
+    </div>
+  </div>
+</div>
+}

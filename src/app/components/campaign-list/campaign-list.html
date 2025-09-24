@@ -1,0 +1,91 @@
+<div class="campaign-list">
+  <div class="campaign-list__container">
+    <!-- Header -->
+    <div class="campaign-list__header">
+      <h1 class="campaign-list__title">Make a Positive Impact</h1>
+      <p class="campaign-list__subtitle">Every penny counts. Donate now and make the world a better place.</p>
+    </div>
+
+    <!-- Error Banner -->
+    @if (error) {
+      <div class="campaign-list__error-banner">
+        <div class="campaign-list__error-content">
+          <span class="campaign-list__error-icon">⚠️</span>
+          <span class="campaign-list__error-text">{{ error }}</span>
+        </div>
+        <button 
+          (click)="error = null"
+          class="campaign-list__error-close"
+        >
+          ×
+        </button>
+      </div>
+    }
+
+    <!-- Loading State -->
+    @if (loading) {
+      <div class="campaign-list__loading">
+        <div class="campaign-list__spinner"></div>
+        <p class="campaign-list__loading-text">Loading campaigns...</p>
+      </div>
+    }
+
+    <!-- Campaign Grid -->
+    @if (!loading && campaigns.length > 0) {
+      <div class="campaign-list__grid">
+        @for (campaign of campaigns; track campaign.id) {
+          <div 
+            (click)="onCampaignClick(campaign.id)"
+            [attr.data-campaign-id]="campaign.id"
+            class="campaign-card"
+          >
+            <!-- Image Container -->
+            <div class="campaign-card__image-container">
+              <img 
+                [src]="campaign.imageUrl" 
+                [alt]="campaign.name"
+                loading="lazy"
+                class="campaign-card__image"
+              >
+              <div class="campaign-card__image-overlay"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="campaign-card__content">
+              <h3 class="campaign-card__title">{{ campaign.name }}</h3>
+              
+              <!-- Progress Bar -->
+              <div class="campaign-card__progress-container">
+                <div 
+                  class="campaign-card__progress-bar"
+                  [style.width.%]="getProgressPercentage(campaign)"
+                ></div>
+              </div>
+              
+              <!-- Stats -->
+              <div class="campaign-card__stats">
+                <div class="campaign-card__stat">
+                  <span class="campaign-card__stat-label">Raised</span>
+                  <span class="campaign-card__stat-value">{{ formatCurrency(campaign.currentAmount) }}</span>
+                </div>
+                <div class="campaign-card__stat">
+                  <span class="campaign-card__stat-label">Goal</span>
+                  <span class="campaign-card__stat-value">{{ formatCurrency(campaign.goal) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!loading && campaigns.length === 0 && !error) {
+      <div class="campaign-list__empty">
+        <div class="campaign-list__empty-icon">📋</div>
+        <h3 class="campaign-list__empty-title">No campaigns available</h3>
+        <p class="campaign-list__empty-description">Check back later for new fundraising opportunities.</p>
+      </div>
+    }
+  </div>
+</div>

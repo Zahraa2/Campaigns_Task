@@ -1,0 +1,35 @@
+// Navbar component styles
+// Most styling is handled by Tailwind CSS classes in the template
+// This file contains only component-specific custom styles
+
+.navbar {
+  // Custom focus styles for better accessibility
+  button:focus-visible {
+    outline: 2px solid theme('colors.purple.500');
+    outline-offset: 2px;
+  }
+
+  // Enhanced mobile menu animation
+  .mobile-menu-enter {
+    animation: slideDown 0.2s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+// Logo hover effect
+.logo-container:hover {
+  .logo-text {
+    color: theme('colors.purple.600');
+    transition: color 0.2s ease-in-out;
+  }
+}

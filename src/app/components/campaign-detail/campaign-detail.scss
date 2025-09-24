@@ -1,0 +1,461 @@
+// Campaign Detail Component Styles
+.campaign-detail {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+
+  @media (min-width: 640px) {
+    padding: 2rem 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 2rem 2rem;
+  }
+
+  // Error Banner
+  &__error-banner {
+    margin-bottom: 1.5rem;
+    background-color: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  &__error-content {
+    display: flex;
+    align-items: center;
+  }
+
+  &__error-icon {
+    color: #eab308;
+    font-size: 1.25rem;
+    margin-right: 0.75rem;
+  }
+
+  &__error-text {
+    color: #a16207;
+    font-weight: 500;
+  }
+
+  &__error-close {
+    color: #eab308;
+    font-size: 1.25rem;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #a16207;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #eab308;
+    }
+  }
+
+  // Back Button
+  &__back-btn {
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #f9fafb;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #3b82f6;
+    }
+  }
+
+  &__back-icon {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+  }
+
+  // Main Grid Layout
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  // Image Column
+  &__image-column {
+    order: 2;
+
+    @media (min-width: 1024px) {
+      order: 1;
+    }
+  }
+
+  &__image-container {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 0.5rem;
+
+    @media (min-width: 1024px) {
+      height: 600px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+  }
+
+  // Content Column
+  &__content-column {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    @media (min-width: 1024px) {
+      order: 2;
+    }
+  }
+
+  // Call to Action Section
+  &__cta-section {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 0.5rem;
+  }
+
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1.1;
+    color: #111827;
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  // Progress Bar
+  &__progress-container {
+    width: 100%;
+    background-color: #e5e7eb;
+    border-radius: 9999px;
+    height: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  &__progress-bar {
+    background-color: #80ef76;
+    height: 0.75rem;
+    border-radius: 9999px;
+    transition: all 0.7s ease-out;
+  }
+
+  // Stats Grid
+  &__stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  &__stat {
+    text-align: left;
+  }
+
+  &__stat-value {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: #7c3aed;
+    margin-bottom: 0.5rem;
+
+    @media (max-width: 768px) {
+      font-size: 1.875rem;
+    }
+  }
+
+  &__stat-label {
+    color: #374151;
+    font-weight: 500;
+  }
+
+  // Champions Section
+  &__champions {
+    background-color: white;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 0.5rem;
+  }
+
+  &__champions-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  &__donors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  &__donor-card {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1rem 2rem;
+    background-color: white;
+    border: 1px solid #e9eaeb;
+    border-radius: 0.375rem;
+    gap: 0.75rem;
+  }
+
+  &__donor-name {
+    font-weight: bold;
+    font-size: 1.25rem;
+    color: #111827;
+  }
+
+  &__donor-amount {
+    font-size: 1.125rem;
+    color: #6b7280;
+  }
+
+  // Donate Section
+  &__donate-section {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    text-align: center;
+  }
+
+  &__donate-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 1rem;
+  }
+
+  &__donate-form {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__donate-input {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #7c3aed;
+      border-color: transparent;
+    }
+  }
+
+  &__donate-btn {
+    padding: 0.5rem 1rem;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #6d28d9;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #7c3aed;
+    }
+  }
+}
+
+// Animations
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Custom fade-in animation
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Hover lift effect
+@keyframes hoverLift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+// Progress bar animation
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--progress-width);
+  }
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+// Donation amount buttons
+.donation-amount-btn {
+  padding: 12px 24px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #7c3aed;
+    background-color: #f3f4f6;
+  }
+
+  &.selected {
+    border-color: #7c3aed;
+    background-color: #7c3aed;
+    color: white;
+  }
+
+  @media (max-width: 640px) {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+// Success animation for donation
+@keyframes donation-success {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Enhanced focus styles
+.donation-input:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+// Donation button hover effect
+.donation-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .donation-amount-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
