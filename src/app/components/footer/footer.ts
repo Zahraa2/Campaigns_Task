@@ -56,39 +56,39 @@ export class FooterComponent {
   // Footer navigation data
   readonly footerSections: FooterSection[] = [
     {
-      title: 'Product',
-      links: [
-        { label: 'Overview', url: '/overview' },
-        { label: 'Features', url: '/features' },
-        { label: 'Pricing', url: '/pricing' },
-        { label: 'API', url: '/api' }
-      ]
-    },
-    {
       title: 'Company',
       links: [
-        { label: 'About', url: '/about' },
+        { label: 'About Raise Right', url: '/about' },
         { label: 'Careers', url: '/careers' },
-        { label: 'Press', url: '/press' },
-        { label: 'Contact', url: '/contact' }
+        { label: 'Assessment Tasks', url: '/assessments' },
+        { label: 'Contact HR', url: '/contact-hr' }
       ]
     },
     {
-      title: 'Support',
+      title: 'For Candidates',
       links: [
-        { label: 'Help Center', url: '/help' },
-        { label: 'Documentation', url: '/docs' },
-        { label: 'Community', url: '/community' },
-        { label: 'Status', url: '/status' }
+        { label: 'Job Opportunities', url: '/jobs' },
+        { label: 'Application Process', url: '/application-process' },
+        { label: 'Interview Guidelines', url: '/interview-guidelines' },
+        { label: 'Assessment Help', url: '/assessment-help' }
+      ]
+    },
+    {
+      title: 'HR Support',
+      links: [
+        { label: 'HR Contact', url: '/hr-contact' },
+        { label: 'Assessment Guidelines', url: '/assessment-guidelines' },
+        { label: 'Submission Portal', url: '/submissions' },
+        { label: 'FAQ', url: '/faq' }
       ]
     }, 
-      {
-      title: 'Legal',
+    {
+      title: 'Legal & Policies',
       links: [
-        { label: 'Help Center', url: '/help' },
-        { label: 'Documentation', url: '/docs' },
-        { label: 'Community', url: '/community' },
-        { label: 'Status', url: '/status' }
+        { label: 'Privacy Policy', url: '/privacy' },
+        { label: 'Terms of Service', url: '/terms' },
+        { label: 'Assessment Terms', url: '/assessment-terms' },
+        { label: 'Equal Opportunity', url: '/equal-opportunity' }
       ]
     }
   ];
